@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BRAINWIZE — Wackademie</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --black:#05090e;
+    --dark:#081521;
+    --blue:#0878c9;
+    --lightblue:#29a8ff;
+    --red:#ed3948;
+    --white:#f5f8fc;
+    --grey:#9fb3c5;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 50% 35%, #123b59 0%, #07121d 38%, #03070b 75%);
+    color:var(--white);
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+}
+
+/* --------------------------------
+   BACKGROUND GRID
+-------------------------------- */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+    background-size:40px 40px;
+
+    mask-image:linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
+    );
+}
+
+/* --------------------------------
+   TOP BAR
+-------------------------------- */
+
+header{
+    position:relative;
+    z-index:10;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:25px 6vw;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(3,8,13,.55);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+.header-right{
+    color:var(--grey);
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+/* --------------------------------
+   MAIN
+-------------------------------- */
+
+main{
+    width:min(1100px,90%);
+    margin:auto;
+}
+
+/* --------------------------------
+   HERO
+-------------------------------- */
+
+.hero{
+    min-height:calc(100vh - 80px);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:60px 0 80px;
+}
+
+/* --------------------------------
+   EYEBROW
+-------------------------------- */
+
+.eyebrow{
+    color:var(--red);
+
+    font-size:12px;
+    font-weight:900;
+
+    letter-spacing:4px;
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+}
+
+.eyebrow::before{
+    content:"// ";
+    color:var(--blue);
+}
+
+/* --------------------------------
+   BRAIN
+-------------------------------- */
+
+.brain-wrapper{
+    position:relative;
+
+    width:210px;
+    height:210px;
+
+    margin-bottom:35px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brain-glow{
+    position:absolute;
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    background:var(--blue);
+
+    filter:blur(70px);
+
+    opacity:.25;
+}
+
+.brain{
+    position:relative;
+
+    width:170px;
+    height:170px;
+
+    border:3px solid var(--lightblue);
+
+    border-radius:48% 52% 45% 55% / 55% 46% 54% 45%;
+
+    background:
+        radial-gradient(circle at 40% 35%,
+        #2bb2ff,
+        #0878c9 45%,
+        #064b7d 100%);
+
+    box-shadow:
+        0 0 25px rgba(41,168,255,.45),
+        inset 0 0 35px rgba(0,0,0,.3);
+
+    animation:
+        brainFloat 4s ease-in-out infinite;
+}
+
+@keyframes brainFloat{
+
+    0%,100%{
+        transform:translateY(0) rotate(-2deg);
+    }
+
+    50%{
+        transform:translateY(-8px) rotate(2deg);
+    }
+
+}
+
+/* hersenlijnen */
+
+.brain::before,
+.brain::after{
+    content:"";
+
+    position:absolute;
+
+    border:2px solid rgba(255,255,255,.55);
+
+    border-radius:50%;
+}
+
+.brain::before{
+    width:55px;
+    height:110px;
+
+    left:25px;
+    top:25px;
+
+    border-right-color:transparent;
+}
+
+.brain::after{
+    width:50px;
+    height:95px;
+
+    right:25px;
+    top:35px;
+
+    border-left-color:transparent;
+}
+
+/* --------------------------------
+   TITLE
+-------------------------------- */
+
+h1{
+
+    font-size:
+        clamp(55px,9vw,105px);
+
+    line-height:.85;
+
+    letter-spacing:-6px;
+
+    font-weight:1000;
+
+    text-transform:uppercase;
+
+    margin-bottom:28px;
+}
+
+h1 .blue{
+    color:var(--blue);
+}
+
+h1 .red{
+    color:var(--red);
+}
+
+/* --------------------------------
+   INTRO
+-------------------------------- */
+
+.intro{
+
+    max-width:650px;
+
+    color:#c4d3df;
+
+    font-size:
+        clamp(17px,2vw,21px);
+
+    line-height:1.55;
+
+    margin-bottom:35px;
+}
+
+.intro strong{
+    color:white;
+}
+
+/* --------------------------------
+   START BUTTON
+-------------------------------- */
+
+.start-button{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:15px;
+
+    padding:18px 32px;
+
+    background:var(--red);
+
+    color:white;
+
+    border:2px solid var(--red);
+
+    border-radius:7px;
+
+    font-size:16px;
+
+    font-weight:900;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 10px 35px rgba(237,57,72,.25);
+
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        background .2s;
+}
+
+.start-button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 15px 45px rgba(237,57,72,.4);
+
+    background:#ff4655;
+}
+
+.arrow{
+    font-size:22px;
+
+    transition:
+        transform .2s;
+}
+
+.start-button:hover .arrow{
+    transform:translateX(6px);
+}
+
+/* --------------------------------
+   BOTTOM INFO
+-------------------------------- */
+
+.bottom-info{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:25px;
+
+    margin-top:55px;
+
+    color:#6f899d;
+
+    font-size:10px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+.dot{
+    width:5px;
+    height:5px;
+
+    background:var(--red);
+
+    border-radius:50%;
+}
+
+/* --------------------------------
+   MOBILE
+-------------------------------- */
+
+@media(max-width:700px){
+
+    header{
+        padding:20px 5%;
+    }
+
+    .header-right{
+        display:none;
+    }
+
+    h1{
+        letter-spacing:-4px;
+    }
+
+    .brain-wrapper{
+        width:180px;
+        height:180px;
+    }
+
+    .brain{
+        width:145px;
+        height:145px;
+    }
+
+    .bottom-info{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        BRAIN<span>WIZE</span>
+    </div>
+
+    <div class="header-right">
+        Wackademie
+        &nbsp;•&nbsp;
+        Leren zonder grenzen
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<section class="hero">
+
+
+    <div class="eyebrow">
+        Streetwize Brain Expedition
+    </div>
+
+
+    <div class="brain-wrapper">
+
+        <div class="brain-glow"></div>
+
+        <div class="brain"></div>
+
+    </div>
+
+
+    <h1>
+
+        KRUIP IN<br>
+
+        <span class="blue">
+            JE EIGEN
+        </span>
+
+        <br>
+
+        <span class="red">
+            HOOFD.
+        </span>
+
+    </h1>
+
+
+    <p class="intro">
+
+        Je brein werkt dag en nacht.
+        <br>
+
+        <strong>
+            Maar wat gebeurt daar eigenlijk?
+        </strong>
+
+        <br><br>
+
+        Ontdek de machine die al miljoenen jaren
+        bezig is met één ding:
+        <strong>jou laten overleven, leren en groeien.</strong>
+
+    </p>
+
+
+    <button
+        class="start-button"
+        onclick="startBrainwize()"
+    >
+
+        START DE EXPEDITIE
+
+        <span class="arrow">
+            →
+        </span>
+
+    </button>
+
+
+    <div class="bottom-info">
+
+        <span>
+            🧠 EXPLORE
+        </span>
+
+        <span class="dot"></span>
+
+        <span>
+            DISCOVER
+        </span>
+
+        <span class="dot"></span>
+
+        <span>
+            DRIVE YOUR BRAIN
+        </span>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<script>
+
+function startBrainwize(){
+
+    /*
+       Voorlopig sturen we nog naar
+       de bestaande Survival-module.
+       Die bouwen we in stap 2 verder uit.
+    */
+
+    const destination =
+        document.getElementById("survival");
+
+    if(destination){
+
+        destination.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }else{
+
+        /*
+           Survival bestaat nog niet in deze
+           startversie. We tonen daarom tijdelijk
+           een kleine melding.
+        */
+
+        alert(
+            "🧠 SURVIVAL MODE\n\n" +
+            "Deze missie bouwen we in stap 2."
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
