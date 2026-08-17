@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BRAINWIZE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b12;color:#f5f8fc;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at 50% 20%,#12344d,#050b12 65%);
+ min-height:100vh
+}
+header{
+ padding:22px 6%;border-bottom:1px solid #20364a;
+ display:flex;justify-content:space-between
+}
+.logo{font-size:28px;font-weight:900}
+.logo span{color:#1595e8}
+main{max-width:1000px;margin:auto;padding:50px 6%}
+.screen{display:none}
+.active{display:block}
+.hero{text-align:center}
+.emoji{font-size:100px}
+h1{font-size:clamp(50px,9vw,95px);line-height:.9;margin:20px 0;letter-spacing:-5px}
+h2{font-size:clamp(35px,6vw,60px);letter-spacing:-3px}
+p{font-size:18px;line-height:1.55;color:#bdcfde}
+.red{color:#ef3f4d}
+button{
+ border:0;border-radius:9px;padding:15px 23px;
+ background:#ef3f4d;color:white;font-weight:900;
+ cursor:pointer;margin:8px
+}
+button:hover{transform:translateY(-2px)}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:18px;margin-top:30px
+}
+.card{
+ background:#0c1c2a;border:1px solid #234057;
+ border-radius:15px;padding:25px;text-align:left;
+ cursor:pointer
+}
+.card:hover{border-color:#1595e8}
+.icon{font-size:45px}
+.answer{
+ margin-top:25px;padding:22px;background:#0b2234;
+ border-left:5px solid #ef3f4d;border-radius:8px
+}
+.cargrid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:20px
+}
+.car{
+ background:#0c1c2a;border:1px solid #234057;
+ border-radius:18px;padding:25px
+}
+.big{font-size:80px}
+.nav{text-align:center;margin-top:35px}
+@media(max-width:700px){
+ .grid,.cargrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BRAIN<span>WIZE</span></div>
+<div>WACKADEMIE</div>
+</header>
+
+<main>
+
+<section id="start" class="screen active hero">
+<div class="emoji">🧠</div>
+<p class="red"><b>STREETWIZE BRAIN EXPEDITION</b></p>
+<h1>KRUIP IN<br>JE EIGEN HOOFD.</h1>
+<p>
+Je brein werkt dag en nacht.<br>
+Maar wat gebeurt daar eigenlijk?
+</p>
+<button onclick="show('survival')">START DE EXPEDITIE →</button>
+</section>
+
+<section id="survival" class="screen">
+<p class="red"><b>MISSION 01 — SURVIVAL MODE</b></p>
+<h2>JE BREIN MOET NU KIEZEN.</h2>
+<p>
+Je loopt door een donker bos.<br>
+Plots hoor je achter je...
+</p>
+
+<div style="font-size:60px;text-align:center">
+🌲 <b class="red">KRAK!</b> 🌲
+</div>
+
+<p><b>Wat kan je automatische systeem doen?</b></p>
+
+<div class="grid">
+
+<div class="card" onclick="answer('🥊 FIGHT','Je systeem maakt zich klaar om het gevaar aan te pakken.')">
+<div class="icon">🥊</div>
+<h3>FIGHT</h3>
+<p>Aanpakken of weerstand bieden.</p>
+</div>
+
+<div class="card" onclick="answer('🏃 FLIGHT','Je systeem maakt zich klaar om weg te komen.')">
+<div class="icon">🏃</div>
+<h3>FLIGHT</h3>
+<p>Weg van het gevaar.</p>
+</div>
+
+<div class="card" onclick="answer('🧊 FREEZE','Je systeem kan tijdelijk blokkeren of stilvallen.')">
+<div class="icon">🧊</div>
+<h3>FREEZE</h3>
+<p>Even niet weten wat te doen.</p>
+</div>
+
+<div class="card" onclick="answer('😵 FAINT','Bij extreme stress kan iemand flauwvallen of sterk wegzakken.')">
+<div class="icon">😵</div>
+<h3>FAINT</h3>
+<p>Sterk vertragen of wegzakken.</p>
+</div>
+
+</div>
+
+<div id="answer" class="answer" style="display:none"></div>
+
+<div class="nav">
+<button onclick="show('crew')">NAAR DE BRAIN CREW →</button>
+</div>
+</section>
+
+<section id="crew" class="screen">
+<p class="red"><b>MISSION 02 — BRAIN CREW</b></p>
+<h2>WIE ZIT ER AAN TAFEL?</h2>
+
+<p>
+In je hoofd werken verschillende systemen voortdurend samen.
+Klik op een speler.
+</p>
+
+<div class="grid">
+
+<div class="card" onclick="crew('🚨 AMYGDALA','De alarmcentrale','Helpt emotioneel belangrijke of bedreigende signalen snel verwerken.')">
+<div class="icon">🚨</div>
+<h3>AMYGDALA</h3>
+<p>Alarm & emotionele betekenis.</p>
+</div>
+
+<div class="card" onclick="crew('🗺️ HIPPOCAMPUS','De geheugen-GPS','Speelt een belangrijke rol bij geheugen en context.')">
+<div class="icon">🗺️</div>
+<h3>HIPPOCAMPUS</h3>
+<p>Geheugen & context.</p>
+</div>
+
+<div class="card" onclick="crew('🧠 NEOCORTEX','De denk-kamer','De hersenschors ondersteunt onder meer complexe waarneming, denken, plannen en problemen oplossen.')">
+<div class="icon">🧠</div>
+<h3>NEOCORTEX</h3>
+<p>Denken & plannen.</p>
+</div>
+
+</div>
+
+<div id="crewanswer" class="answer" style="display:none"></div>
+
+<div class="nav">
+<button onclick="show('garage')">NAAR DE BRAIN GARAGE →</button>
+</div>
+</section>
+
+<section id="garage" class="screen">
+<p class="red"><b>MISSION 03 — BRAIN GARAGE</b></p>
+<h2>WELKE WAGEN RIJDT ER?</h2>
+
+<p>
+Geen wagen is beter. Ze zijn gebouwd voor verschillende omstandigheden.
+</p>
+
+<div class="cargrid">
+
+<div class="car">
+<div class="big">🚗</div>
+<h3>THE CITY</h3>
+<h3>De stadswagen</h3>
+<p>
+Goed op duidelijke, voorspelbare wegen.
+Routine en een gelijkmatig tempo voelen natuurlijk.
+</p>
+</div>
+
+<div class="car">
+<div class="big">🏎️</div>
+<h3>THE RAMPAGE</h3>
+<h3>De 4×4 OFF-ROAD</h3>
+<p>
+Gebouwd voor veranderend terrein, obstakels,
+uitdaging en onverwachte bochten.
+</p>
+</div>
+
+</div>
+
+<div class="answer">
+<h3>💡 DE ONTDEKKING</h3>
+<p>
+Een stadswagen is geen slechte 4×4.<br>
+Een 4×4 is geen slechte stadswagen.
+</p>
+<p><b>
+De vraag is niet: welke wagen is beter?<br>
+De vraag is: op welk terrein rijdt hij?
+</b></p>
+</div>
+
+<div class="nav">
+<button onclick="show('school')">NAAR BRAIN → SCHOOL →</button>
+</div>
+</section>
+
+<section id="school" class="screen">
+<p class="red"><b>MISSION 04 — BRAIN → SCHOOL</b></p>
+<h2>DE LEERSTOFBERG.</h2>
+
+<p>
+Je krijgt 12 pagina's te leren.<br>
+Moet je ze allemaal tegelijk aanpakken?
+</p>
+
+<div class="grid">
+
+<div class="card" onclick="school('🗺️ Maak eerst een overzicht. Maak van de berg een kaart.')">
+<div class="icon">🗺️</div>
+<h3>OVERZICHT</h3>
+<p>Zie eerst het geheel.</p>
+</div>
+
+<div class="card" onclick="school('✂️ Deel de 12 pagina’s op in kleinere stukken.')">
+<div class="icon">✂️</div>
+<h3>OPDELEN</h3>
+<p>Maak kleinere etappes.</p>
+</div>
+
+<div class="card" onclick="school('🗣️ Leg de leerstof luidop uit in je eigen woorden.')">
+<div class="icon">🗣️</div>
+<h3>LUIDOP</h3>
+<p>Leg uit alsof jij de leerkracht bent.</p>
+</div>
+
+<div class="card" onclick="school('🎯 Test jezelf zonder naar de tekst te kijken.')">
+<div class="icon">🎯</div>
+<h3>ZELFTEST</h3>
+<p>Haal de informatie actief uit je geheugen.</p>
+</div>
+
+</div>
+
+<div id="schoolanswer" class="answer" style="display:none"></div>
+
+<div class="nav">
+<button onclick="show('start')">↻ OPNIEUW</button>
+</div>
+</section>
+
+</main>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll('.screen')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById(id)
+.classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+function answer(title,text){
+
+let a=document.getElementById('answer');
+
+a.style.display='block';
+
+a.innerHTML=
+'<h3>'+title+'</h3>'+
+'<p>'+text+'</p>'+
+'<p><b>Je brein probeert razendsnel te reageren wanneer het gevaar vermoedt.</b></p>';
+
+}
+
+function crew(title,name,text){
+
+let a=document.getElementById('crewanswer');
+
+a.style.display='block';
+
+a.innerHTML=
+'<h3>'+title+'</h3>'+
+'<p><b>'+name+'</b></p>'+
+'<p>'+text+'</p>';
+
+}
+
+function school(text){
+
+let a=document.getElementById('schoolanswer');
+
+a.style.display='block';
+
+a.innerHTML=
+'<h3>🧠 BRAINWIZE TIP</h3>'+
+'<p>'+text+'</p>';
+
+}
+
+</script>
+
+</body>
+</html>
